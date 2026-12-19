@@ -1,0 +1,111 @@
+# Cases
+
+Read when a rule in this skill is questioned or about to change: each case is the measured event that set a rule, linked from that rule, with people and companies written as the roles they played.
+
+## The owner's share left open
+
+[Workflow](../SKILL.md#workflow). Measured 2026-12-13 (PROMPT-20261213-024733): asked to fold three Markdown skills into one axis, a context-free session given only this skill handed the permanent name to the naming skill alone and absorbed the three skills without asking whether the founder calls any of them by name, while his own pass that night (PROMPT-20261213-003958, PROMPT-20261213-024322) asked him the name and whether to merge the axis into a public skill, then ran the rest by its verdict table.
+
+## A validator nobody ran
+
+[Checks](../SKILL.md#checks). Measured 2026-12-12 on the harness repository at a947ac7: the Checks table said skill-creator's validator ran before each commit, while no hook or CI there ran it and the repository validator never read the description's length, so the machine kit's 1,253-character description passed CI and fails the validator's 1,024-character cap.
+
+## Three sessions deferred the fold
+
+[Rules](../SKILL.md#rules), [Axis](cut.md#axis). Measured 2026-12-13 (PROMPT-20261213-024733): three context-free sessions given only this skill folded the web, machine and Markdown skills into axes and made 24 of the 32 moves the founder had directed on those axes. All three found overlapping code (four copies of one browser driver, two process-table readers, two fence-aware line scanners) and left merging it as a proposal, each citing the rule that then kept anything past the asked split, merge or rename a proposal; none rebuilt what it took in, each keeping one module per absorbed skill with its scripts moved byte for byte, and the web session kept a step that called the machine kit, closing a cycle the founder had cut. His own axes cut their modules by role, rebuilt the shared code into one library and deleted the copies.
+
+## One copy held by prose alone
+
+[Rules](../SKILL.md#rules). Founder rulings from 2026-11-15 to 2026-12-14 asked, in about twenty requests, that each skill keep its own share with no copy of another's and that ownership move wherever it was unclear, and on 2026-12-14 (PROMPT-20261214-022749) he called it a principle asked for many times and still broken. Measured that day: the one-copy rule, written here on 2026-12-05, reached only this skill's own rules against a repository's AGENTS.md, while the rules on other carriers reached one skill's own files, shared code, or a callee and its caller; no check read across skills until that day; at least 28 copies had been found by hand and fixed one commit at a time in the harness and the company's skill repository; and each restructure was declared done on the passages it was asked to move, while the company's standing upkeep pass, redesigned on 2026-12-02, took on language and schedule and no pass across skills. Replayed over the harness's history, the commits of 2026-12-11 to 2026-12-14 that folded the old workshop in and formed the axes made 107 pairs their parent lacked, edits of paired lines included, and raised its pairs from 7 to 53: the five job skills restored that week made 18, ten of them through one opening frame, and each new axis made 4 to 7 through the frames its router and Verify section copied. The first overlap runs found 85 pairs between the skills of the company's and an art module's repositories (30 one rule, 50 one family's frame) and 56 among the harness's own, three in this skill, and a read of 3,371 sections of eleven of those skills marked 114 to move, 22 to merge and 19 to delete.
+
+## A flow cut across two repositories
+
+[One job](cut.md#one-job). Measured 2026-12-11: a skill that decided which layers blind pairs keep handed the causes of each cut layer to a sibling skill in another repository, until the founder had the two merged into one.
+
+## Checks given to the surface's owner
+
+[Owners](cut.md#owners). On 2026-12-12 (PROMPT-20261212-115141, PROMPT-20261212-132441) motion that site and product screens play was made by the company's film skill, while the leader had ruled its checks to the company's screen skill because the motion appears on screens. The founder ruled that the film skill holds the making, the standard and the checks of motion wherever it ships, as the screen skill holds product screens, the in-game UI skill in-game screens and the search skill search results and previews; the leader's earlier ruling was withdrawn.
+
+## A merged skill kept being called by its old name
+
+[Merge](cut.md#merge). Founder ruling 2026-12-01: a skill folded into a sibling because both read the same records kept being called by its old name, and it was restored.
+
+## Five axes distilled
+
+[Axis](cut.md#axis), [the router](layout.md#router-and-modules). On 2026-12-12 (PROMPT-20261212-091327) the founder named five axis skills as the best practice among his own: in the company's repository the product-screen, film-and-motion and search-and-preview axes, and in the harness the machine kit and the web kit, each having absorbed small skills as modules renamed to role words. Read side by side (the distillation of unit P0-01), each axis held a different best part: one alone kept a dependency list with a test that fails a dependency written only in prose, one a router budget and a record against the skills it replaced and a bare agent, one the command to run in each router row. Their routers measured 7,174 to 19,643 bytes, and the smallest routed eleven modules with its layer table and cross-module rules.
+
+## An axis measured against bare hands
+
+[Axis](cut.md#axis). Measured 2026-12-12 (PROMPT-20261212-030556, PROMPT-20261212-131235): the web kit's record compares the four skills it replaced, the kit, an outside browser agent and a bare agent with no skill, all on one model, and a lesson from that bench (a plain download runs before the router is read) went into its router. On 2026-12-13 the two context-free sessions whose axes replaced skills wrote the before-and-after evals as a step after landing, ran none, and named no bare arm.
+
+## A seam written from both sides
+
+[Axis](cut.md#axis), [Calls](cut.md#calls). Settled 2026-12-12 in unit P1-01: the rule that a callee never names its callers met the seams two neighbouring company axes wrote about each other, and a leaf skill that, by a founder ruling, listed the four axes that call it. A list of callers goes stale with the next caller; a seam needs only each side's kind and the owner of the neighbouring one.
+
+## The callee's share and the caller's
+
+[Calls](cut.md#calls). Founder ruling 2026-11-13: what a callee does for any caller lives in the callee, and what only one caller needs stays with that caller, which calls the callee rather than repeating it.
+
+## A dozen copies of the web tool code
+
+[Calls](cut.md#calls). Founder rulings 2026-12-11 (PROMPT-20261211-213753, PROMPT-20261211-213839): a dozen skills each carried their own fetch helper, BrowserSkill wrapper or Playwright launcher, and the web tool skills were gathered into one skill whose modules the others call.
+
+## A reader imported from a neighbour's folder
+
+[Calls](cut.md#calls). Measured 2026-12-13 on the harness at 681c220: the first run of `scripts/axes.mjs` found the session-context axis importing the session-scrub axis's capture reader by a relative path out of its own folder, which resolves only while both sit in one area of one checkout, while the session-scrub axis already found the harness plugin it reads through its link at run time. The day before (PROMPT-20261212-132441), the founder had the film axis stop leaning on the screen axis's folder for checks of its own.
+
+## Entries written to satisfy a rule
+
+[Entry skill](cut.md#entry-skill). Measured 2026-12-11: sfxgen's entry, written unasked by the worker that had just split sfxgen out of its monorepo and read its calls, opens with the job it does for a game, while the eight entries written to satisfy the entry rule all opened by saying where to start, three of them over a single skill that restated its module's AGENTS.md.
+
+## A skill ships at its first use
+
+[Lifecycle](cut.md#lifecycle). Founder ruling 2026-11-06: a skill is written in use, its first version ships with its first real case, and the blind gauntlet and the layer ablation raise it between uses, never before its first use and never in the path of the work it serves.
+
+## Records cut because nothing linked them
+
+[Lifecycle](cut.md#lifecycle). Founder rulings 2026-12-11, measured that day in the company's knowledge repository: a cut of 779 records chosen because no live file reached them took the team's own experiments, a teammate's site snapshots and the only motion originals of the company's mascot with it, and all but one picture were restored the same morning.
+
+## A working fetch helper listed for retirement
+
+[Lifecycle](cut.md#lifecycle). Founder ruling 2026-12-11: a value reading listed a skill's fetch helper, the one three of its scripts use past a 403 edge, for retirement because it clashed with a sibling skill's refusal rule, and the founder kept it.
+
+## One cycle of a session skilled
+
+[Skilling a session](cut.md#skilling-a-session). Measured 2026-11-03: asked to skill a session's repeatable work, a run skilled only the hosting comparison it had just finished and left out the pricing simulation the session was built around.
+
+## Modules named for what they touch
+
+[A skill's name](naming.md#a-skills-name). Founder ruling 2026-12-11: five work skills that had folded into the harness's head skill as the modules board, ledger, sessions, asks and words were restored as skills under their job names (todo-split, session-defrag, ask-remind, prompt-remind), and the board's old three-letter acronym became status.
+
+## Web tool modules took role words
+
+[A skill's name](naming.md#a-skills-name). Founder ruling 2026-12-11 (PROMPT-20261211-213948), when the web tool skills were gathered into one skill's modules: each module took one short word for its role (fetch, chrome, forms, blocked), with no -ops or -chk suffix.
+
+## A pipeline left as scratch scripts
+
+[Scripts and prose](layout.md#scripts-and-prose). Measured 2026-10-25: a lecture transcript came out of twenty scratch scripts in a temporary run root with its word corrections only in the conversation, and the founder asked for the pipeline as a skill with scripts.
+
+## Skills listed without a title
+
+[Metadata](layout.md#metadata). Measured 2026-10-01: eight of nine skills in the old workshop had no agents/openai.yaml and showed without a title until the validator rejected a skill that lacked it.
+
+## Korean bodies followed unevenly
+
+[Language](layout.md#language). Founder ruling 2026-12-02: an agent followed an English body the same way run after run and a Korean one did not, so bodies are English, and Korean that does a skill's own work stays byte for byte in keep-korean blocks.
+
+## Cases kept apart from rules
+
+[Cases](layout.md#cases). On 2026-12-12 (PROMPT-20261212-091912) the founder asked that philosophy skills such as this one and the company's code-structure skill be written by mechanism and role so they can be carried into any situation, with the case behind each rule moved to a case file the body points at, since a rule that loses its case is re-argued at the next version. This skill's own modules then held thirteen paragraphs with dated cases, while its Upkeep section already forbade dated recaps.
+
+## A module split out for tidiness
+
+[Which repository](place.md#which-repository). Founder ruling 2026-12-11 07:21 (PROMPT-20261211-072126): a module leaves for a repository of its own only when someone outside receives it there, and a split made for tidiness is merged back with its history.
+
+## Skills that share code by sibling paths
+
+A module repository of ten art skills, an entry skill and nine phase skills, had eight of them call helpers in their siblings' folders from 81 places outside its tests, so one of those copied alone could not run. Every route that delivered it placed the skills side by side (its two plugins, the README's install command, the skill links on each machine and a pinned copy in the product's build), and no consumer took one skill alone. Of the three remedies put to the founder on 2026-12-13 (write the side-by-side install as the rule, publish the shared code as a package each skill pins, or copy it into every folder under a byte check), he chose the rule, since a package would publish private code for good and the copies would have to agree in 81 places.
+
+## A namespace that also started a goal
+
+[Calls](cut.md#calls). On 2026-12-18 the first activation regex accepted the new namespace prefix before the colon as a kickoff, so a session split activated a goal while all renamed paths were valid. The prompt hook's sibling tests caught it. The hook now uses one activation predicate and tests separate surgery, split, question and cleanup calls in an off session. The shared session and capture readers use data helpers without importing the goal or cleanup entry points.

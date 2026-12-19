@@ -1,0 +1,7 @@
+# Clean Skill
+
+> Agent skill design guidance and an independent validator for skill ownership and entry points.
+
+- [Use and installation](https://raw.githubusercontent.com/LilMGenius/clean-skill/main/README.md)
+- [Authoring skill](https://raw.githubusercontent.com/LilMGenius/clean-skill/main/skills/clean-skill/SKILL.md)
+- [Checker source](https://raw.githubusercontent.com/LilMGenius/clean-skill/main/skills/clean-skill/scripts/axes.mjs)

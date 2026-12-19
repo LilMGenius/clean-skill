@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clean Skill"
+  short_description: "Cut, name, lay out and place skills by one set of rules"
+  default_prompt: "Use $clean-skill to decide how to cut, name and place this new skill."

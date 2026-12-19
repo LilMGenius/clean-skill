@@ -1,0 +1,10 @@
+{
+  "name": "clean-skill",
+  "version": "0.1.0",
+  "description": "Clean Skill checks skill entry points, invalid cross-skill calls, and retired module names from source.",
+  "keywords": ["agent-skills", "skill-validation", "developer-tools"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Clean Skill"
+  }
+}

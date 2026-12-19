@@ -1,0 +1,21 @@
+name: Skill checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ vars.RUNNER_MODE == 'self-hosted' && fromJSON(matrix.os == 'windows-latest' && '["self-hosted","Windows"]' || '["self-hosted","Linux"]') || matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm test

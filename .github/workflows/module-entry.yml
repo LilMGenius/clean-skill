@@ -1,0 +1,21 @@
+# A module repository's entry skill, or its declaration that it needs none, checked on every push for what a script can decide
+# of either and never for an entry's sentences (.github/module-entry.mjs, vendored from mw:repokit assets by repokit
+# --apply). The release version commit only bumps versions, so it is skipped.
+name: module-entry
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  module-entry:
+    if: >-
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release):'))
+    # RUNNER_MODE=self-hosted moves a private repository onto lab runners while hosted minutes are blocked (repokit runner.mjs).
+    runs-on: ${{ vars.RUNNER_MODE == 'self-hosted' && fromJSON('["self-hosted","Linux"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node .github/module-entry.mjs .
+

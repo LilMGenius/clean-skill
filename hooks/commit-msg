@@ -1,0 +1,191 @@
+#!/bin/sh
+# type(scope): problem, at most 72 ASCII characters; body lines are "- " bullets, and a final paragraph may hold
+# Co-authored-by trailers crediting a human whose pull request was squashed or carried, never a tool.
+# re0-git's commit-economy owns the form. Adapted from an earlier private commit hook.
+# Measured 2026-10-18: three repositories enforced different subsets; 35/200 knowledge-base
+# subjects and 113/200 on feat/gtg exceeded 72 characters. One floor copy prevents drift.
+# Measured 2026-10-27: a squash merge crediting a teammate's carried pull request turned
+# daedal-intro main red, because this hook rejected every trailer the form allows.
+msg=$1
+# A message file written on Windows can carry CR line ends. Git for Windows' sed and grep drop the CR, so a CRLF message
+# passed this hook there and failed the byte check on Linux CI (measured 2026-11-13), while Linux refused it earlier as a
+# second line that is not blank. The raw lines above the scissors are read through od, which keeps every byte on every
+# platform, and this check runs before every other one, so both platforms refuse a CRLF message with the same words.
+cut=$(grep -n '^# -* >8 -*$' "$msg" | sed -n '1s/:.*//p')
+if [ -n "$cut" ]; then raw=$(head -n "$((cut - 1))" "$msg" | od -An -c); else raw=$(od -An -c "$msg"); fi
+if printf '%s\n' "$raw" | grep -qF '\r'; then
+  echo 'commit-msg: the message has CR line ends; write it with LF'
+  exit 1
+fi
+# git commit -v appends the diff under a scissors line; nothing below it is the message.
+text=$(sed '/^# -* >8 -*$/,$d' "$msg" | grep -v '^#')
+subject=$(printf '%s\n' "$text" | sed -n '1p')
+case "$subject" in Merge\ *|Revert\ *) exit 0 ;; esac
+if ! printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|refactor|perf|test|chore|ci|build|style|revert)\([a-z0-9._/-]+\)!?: .+'; then
+  echo "commit-msg: the subject is not type(scope): problem"
+  echo "  $subject"
+  exit 1
+fi
+case "$subject" in
+  *.) echo 'commit-msg: the subject ends with a period'; exit 1 ;;
+esac
+second=$(printf '%s\n' "$text" | sed -n '2p')
+if [ -n "$second" ]; then
+  echo 'commit-msg: the second line is not blank'
+  exit 1
+fi
+len=$(printf '%s' "$subject" | wc -c | tr -d ' ')
+if [ "$len" -gt 72 ]; then
+  echo "commit-msg: the subject is $len characters; the cap is 72"
+  echo "  $subject"
+  exit 1
+fi
+if printf '%s\n' "$text" | LC_ALL=C grep -q '[^[:print:][:blank:]]'; then
+  echo 'commit-msg: the message carries a non-ASCII byte; subject and body are English'
+  exit 1
+fi
+body=$(printf '%s\n' "$text" | sed '1d')
+trailer='^[Cc]o-[Aa]uthored-[Bb]y: [^<>]+ <[^<> ]+@[^<> ]+>$'
+first=$(printf '%s\n' "$body" | grep -nE "$trailer" | sed -n '1s/:.*//p')
+if [ -n "$first" ]; then
+  after=$(printf '%s\n' "$body" | sed -n "$first,\$p" | grep -v '^$' | grep -vE "$trailer" | sed -n '1p')
+  if [ -n "$after" ]; then
+    echo 'commit-msg: trailers close the message; this line follows them'
+    echo "  $after"
+    exit 1
+  fi
+  before=$(printf '%s\n' "$body" | sed -n "$((first - 1))p")
+  if [ -n "$before" ]; then
+    echo 'commit-msg: a blank line separates the trailers from the bullets'
+    exit 1
+  fi
+  tool=$(printf '%s\n' "$body" | grep -E "$trailer" | grep -Ei 'noreply@anthropic\.com|\[bot\]|by: (claude|codex|copilot|chatgpt|gemini|cursor|devin)( |<)' | sed -n '1p')
+  if [ -n "$tool" ]; then
+    echo 'commit-msg: a co-author trailer credits a tool; only a human whose pull request was squashed or carried is credited'
+    echo "  $tool"
+    exit 1
+  fi
+fi
+stray=$(printf '%s\n' "$body" | grep -v '^$' | grep -v '^- ' | grep -vE "$trailer" | sed -n '1p')
+if [ -n "$stray" ]; then
+  echo 'commit-msg: every body line is one "- " bullet; this one is a wrapped line or a trailer'
+  echo "  $stray"
+  exit 1
+fi
+# A subject is the problem one commit solved, so a subject already in recent history tells the log reader nothing new.
+# Measured 2026-11-30 in daedal-games: a capture script wrote its commit message once and reused the file, and five commits
+# of different captures landed under one subject in 26 minutes, three more under another that afternoon. The subject is
+# compared with the last 50 commits it descends from, bot-authored commits left out on both sides, since a scheduled job
+# (a daily ledger) repeats its subject by design. 50: across daedal-games' 4,170 non-release commits every repeat under a
+# person's name but two sat within 25 commits of its twin, the nearest repeat that was not a mistake (a nightly record) sat
+# 173 apart, and the last 500 commits of daedal-games, moatwheel and paperthin hold no other hit.
+recent=50
+from=''
+if [ -n "${COMMIT_MSG_REV+set}" ]; then
+  if [ -n "$COMMIT_MSG_REV" ]; then
+    author=$(git log -1 --format=%an "$COMMIT_MSG_REV" 2>/dev/null)
+    from=$(git rev-parse -q --verify "$COMMIT_MSG_REV^" 2>/dev/null)
+  fi
+else
+  author=$(git var GIT_AUTHOR_IDENT 2>/dev/null | sed 's/ <.*//')
+  # HEAD is the parent unless this commit amends it. A HEAD no remote holds may be under amendment, so the check starts
+  # below it; a HEAD a remote holds is compared too, since a pushed commit is rewritten through re0-git, never amended.
+  if git rev-parse -q --verify HEAD >/dev/null 2>&1; then
+    if [ -n "$(git for-each-ref --contains HEAD --count=1 refs/remotes 2>/dev/null)" ]; then
+      from=HEAD
+    else
+      from=$(git rev-parse -q --verify 'HEAD^' 2>/dev/null)
+    fi
+  fi
+fi
+case "$author" in *'[bot]') from='' ;; esac
+if [ -n "$from" ]; then
+  twin=$(git log -n "$recent" --no-merges --format='%h%x09%an%x09%s' "$from" 2>/dev/null | SUBJECT="$subject" awk -F '\t' '$2 !~ /\[bot\]$/ && $3 == ENVIRON["SUBJECT"] { print $1; exit }')
+  if [ -n "$twin" ]; then
+    echo "commit-msg: commit $twin, one of the last $recent this one descends from, already has this subject"
+    echo "  $subject"
+    echo '  state the problem this commit solved; a message file reused from an earlier commit carries its problem instead'
+    exit 1
+  fi
+fi
+# docs makes no release, so a code change typed docs ships with no version. Measured 2026-11-28: daedal-games cut no
+# version across 19 docs commits, one of which changed tools/residue.mjs. The diff is the staged index at commit time,
+# or the commit COMMIT_MSG_REV names when commit-range checks a pushed range (empty: a bare message, no diff); an amend
+# shows only its own change here, and the range check reads the whole commit. A file whose changed lines are all
+# comments or blank stays docs.
+case "$subject" in
+  docs\(*)
+    if [ -n "${COMMIT_MSG_REV+set}" ]; then
+      if [ -n "$COMMIT_MSG_REV" ]; then
+        diff=$(git -c core.quotePath=false show --format= -U0 --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/ "$COMMIT_MSG_REV" -- 2>/dev/null)
+      else
+        diff=''
+      fi
+    else
+      diff=$(git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/ 2>/dev/null)
+    fi
+    code=$(printf '%s\n' "$diff" | awk '
+      /^--- / { old = substr($0, 5); sub(/^a\//, "", old); next }
+      /^\+\+\+ / { file = substr($0, 5); sub(/^b\//, "", file); if (file == "/dev/null") file = old; next }
+      /^[-+]/ {
+        if (file !~ /\.(mjs|cjs|js|jsx|ts|tsx|ps1|sh|py)$/ && file !~ /^\.github\/workflows\//) next
+        line = substr($0, 2)
+        if (line ~ /^[[:space:]]*(\/\/|#|\/\*|\*|<#|$)/) next
+        if (!(file in seen)) { seen[file] = 1; print file }
+      }')
+    if [ -n "$code" ]; then
+      echo 'commit-msg: a docs commit changes code, and docs makes no release'
+      printf '%s\n' "$code" | sed 's/^/  /'
+      echo "  type it by what it changes for the repository's users: feat or fix when that changes, otherwise refactor, test or chore"
+      exit 1
+    fi
+    ;;
+esac
+# A runner session writes STATUS.md and out/ beside the clone it works in, so a landing that re-signs its commit carried them
+# to the root of main, and every later session cloned another session's report and refused to start (coggs a0ede9f97 on
+# 2026-12-05; moatwheel 8a6a9964 and show-me-the-env 1178f86 on 2026-12-07, five runner units failing every pass). A commit
+# that adds either at the repository root fails, read from the staged index or from COMMIT_MSG_REV as the docs check is.
+if [ -n "${COMMIT_MSG_REV+set}" ]; then
+  if [ -n "$COMMIT_MSG_REV" ]; then
+    adds=$(git -c core.quotePath=false show --format= --raw --no-abbrev --diff-filter=A --no-renames "$COMMIT_MSG_REV" -- 2>/dev/null)
+  else
+    adds=''
+  fi
+else
+  adds=$(git -c core.quotePath=false diff --cached --raw --no-abbrev --diff-filter=A --no-renames 2>/dev/null)
+fi
+session=$(printf '%s\n' "$adds" | awk -F '\t' 'NF > 1 && $2 ~ /^(out\/|STATUS\.md$)/ { print $2 }')
+if [ -n "$session" ]; then
+  echo 'commit-msg: the commit adds runner session files at the repository root'
+  printf '%s\n' "$session" | sed 's/^/  /'
+  echo '  a runner writes STATUS.md and out/ beside its clone; leave them out of the commit and keep the report in the session folder'
+  exit 1
+fi
+# A shell that parses a command string apart from how its writer quoted it turns a quoted > or | into a redirect, which writes
+# the command's output, often nothing, into a file named after the leftovers: on 2026-12-11 a runner's execSync string ran under
+# cmd.exe, its quote closed early, and the zero-byte '#]+ HEAD' it wrote rode a git add -A into daedal-games 1977dc9dfd (removed
+# in ca20889a09). Across 14 of the founder's repositories the only zero-byte files in HEAD were three .gitkeep files, and the only
+# added path named like a leftover in each one's last 2,000 commits was that one. So a commit that adds a zero-byte file other
+# than a keep-file, or a file whose last segment starts with #, holds < > | " * ? or a backtick, or whose path ends in a space and
+# a ref (HEAD, main, master, origin/<name>), fails; square brackets alone pass ([slug].astro), and a file already tracked is never
+# judged. The empty blob is matched by its id in both object formats, SHA-1 and SHA-256, so no file is read.
+leftover=$(printf '%s\n' "$adds" | awk -F '\t' '
+  NF > 1 && $1 ~ /^:[0-7]/ {
+    split($1, m, " "); path = $2; name = path; sub(/.*\//, "", name); why = ""
+    if (m[2] ~ /^100/ && (m[4] == "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391" || m[4] == "473a0f4c3be8a93681a267e3b1e9a7dcda1185436fe141f7749120a303721813") && name != ".gitkeep" && name != ".keep") why = "zero bytes"
+    if (name ~ /^#/) why = why (why == "" ? "" : ", ") "starts with #"
+    meta = "<>|\"*?`"; held = ""
+    for (i = 1; i <= length(meta); i++) { c = substr(meta, i, 1); if (index(name, c)) held = held (held == "" ? "" : " ") c }
+    if (held != "") why = why (why == "" ? "" : ", ") "holds " held
+    ref = ""
+    if (match(name, / (HEAD|main|master)$/)) ref = substr(name, RSTART)
+    else if (match(path, / origin\/[^\/]+$/)) ref = substr(path, RSTART)
+    if (ref != "") why = why (why == "" ? "" : ", ") "ends in \"" ref "\""
+    if (why == "zero bytes") print path ": zero bytes; a redirect or pipe in a command string wrote it; delete it and commit by path, or write a line into a file kept on purpose"
+    else if (why != "") print path ": " why "; a redirect or pipe in a command string wrote it; delete it and commit by path"
+  }')
+if [ -n "$leftover" ]; then
+  echo 'commit-msg: the commit adds files a shell left behind'
+  printf '%s\n' "$leftover" | sed 's/^/  /'
+  exit 1
+fi
