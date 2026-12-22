@@ -23,4 +23,12 @@ Invoke `$clean-skill` before creating, merging or moving a skill. Read [the skil
 
 The validator reports oversized skill entry points and callers that bypass them. Pass `--retired names.json` with an array such as `["old-review"]` to check router rows and module paths for retired names. It exits with 0 when the tree passes, 1 when it finds a violation and 2 when it cannot read the input.
 
+Declare cross-skill calls in `skill.json` and check the dependency graph with the checker from this source tree:
+
+```sh
+node skills/clean-skill/scripts/dependencies.mjs /path/to/plugin
+```
+
+Pass both checkouts to validate cross-plugin edges. Add `--plan namespace:skill` for the dependency order and required peer integrations. See the [dependency contract](skills/clean-skill/references/dependencies.md) for the manifest and exit codes.
+
 See [the contributor guide](AGENTS.md) for the test commands and repository layout.

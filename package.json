@@ -17,6 +17,6 @@
     "clean-skill": "skills/clean-skill/scripts/axes.mjs"
   },
   "scripts": {
-    "test": "node --test skills/clean-skill/scripts/*.test.mjs"
+    "test": "node --test skills/clean-skill/scripts/*.test.mjs && node skills/clean-skill/scripts/dependencies.mjs ."
   }
 }
