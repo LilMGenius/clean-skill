@@ -1,10 +1,11 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const pinnedSource = /^github:[\w.-]+\/[\w.-]+#[0-9a-f]{40}$/;
+const externalSource = /^github:[\w.-]+\/[\w.-]+$/;
 const sections = ['dependencies', 'optionalDependencies', 'peerDependencies'];
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -22,8 +23,14 @@ function registeredSkills(repo) {
     if (isAbsolute(fromRepo) || fromRepo.split(sep)[0] === '..') throw Error(repo + ': skill leaves the repository: ' + entry);
     const id = namespace + ':' + entry.split('/').at(-1);
     if (!idPattern.test(id) || !statSync(join(folder, 'SKILL.md')).isFile()) throw Error(repo + ': invalid skill ' + id);
-    return { id, namespace, folder, manifest: join(folder, 'skill.json') };
+    return { id, namespace, repo, folder, manifest: join(folder, 'skill.json') };
   });
+}
+
+// The commit a checkout stands at, or null outside Git, so a plan names what it read and no manifest carries a revision.
+function commitOf(repo) {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8', windowsHide: true });
+  return head.status === 0 ? head.stdout.trim() : null;
 }
 
 function readEdges(skill, findings) {
@@ -53,8 +60,8 @@ function readEdges(skill, findings) {
       } else if (edges.has(target)) {
         findings.push(skill.id + ': ' + target + ' is declared in more than one dependency section');
       } else if (!idPattern.test(target) || typeof source !== 'string' ||
-                 (target.split(':')[0] === skill.namespace ? source !== 'workspace:*' : !pinnedSource.test(source))) {
-        findings.push(skill.id + ': invalid dependency ' + target + '; use workspace:* for a sibling and a full Git commit for an external source');
+                 (target.split(':')[0] === skill.namespace ? source !== 'workspace:*' : !externalSource.test(source))) {
+        findings.push(skill.id + ': invalid dependency ' + target + '; use workspace:* for a sibling and github:owner/repository, without a revision, for an external source');
       } else {
         const edge = { target, source, optional: section === 'optionalDependencies' };
         if (section === 'peerDependencies') edge.peer = true;
@@ -103,7 +110,7 @@ export function checkSkillDependencies(repositories, entry) {
       if (source !== 'workspace:*') {
         const namespace = target.split(':')[0];
         if (external.has(namespace) && external.get(namespace) !== source) {
-          findings.push(id + ': conflicting pins for ' + target + ' (' + external.get(namespace) + ' and ' + source + ')');
+          findings.push(id + ': conflicting sources for ' + target + ' (' + external.get(namespace) + ' and ' + source + ')');
         } else external.set(namespace, source);
       }
       if (skills.has(target)) {
@@ -135,7 +142,7 @@ export function checkSkillDependencies(repositories, entry) {
           if (edge.peer) peers.add(edge.target);
           else if (!edge.optional || skills.has(edge.target)) collect(edge.target, edge.source, id);
         }
-        plan.set(id, { id, source: external.get(skill.namespace) ?? source });
+        plan.set(id, { id, source: external.get(skill.namespace) ?? source, commit: commitOf(skill.repo) });
       }
       collect(entry, 'workspace:*');
       findings.push(...missing);

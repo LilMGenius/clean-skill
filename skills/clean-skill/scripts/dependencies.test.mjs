@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 const cli = fileURLToPath(new URL('./dependencies.mjs', import.meta.url));
-const pin = 'github:example/skills#' + 'a'.repeat(40);
+const source = 'github:example/skills';
+// A hook that runs this file exports its own GIT_DIR, which would send a fixture's commit into the real repository.
+for (const key of Object.keys(process.env)) if (key.startsWith('GIT_')) delete process.env[key];
 
 function repo(t, name, skills) {
   const root = mkdtempSync(join(tmpdir(), 'skill-deps-'));
@@ -25,6 +27,11 @@ function repo(t, name, skills) {
 }
 
 const run = (...roots) => spawnSync(process.execPath, [cli, ...roots, '--json'], { encoding: 'utf8' });
+const git = (root, ...args) => {
+  const result = spawnSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=none', ...args], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim();
+};
 
 test('reports local dependencies once and includes a skill without dependencies', t => {
   const root = repo(t, 'mw', { board: null, loop: { dependencies: { 'mw:board': 'workspace:*' } } });
@@ -50,21 +57,45 @@ test('rejects both remnants of an absorption: a self edge and the old skill ID',
 });
 
 test('rejects a cycle across namespaces, including an optional edge', t => {
-  const first = repo(t, 'mw', { loop: { dependencies: { 'company:board': pin } } });
-  const second = repo(t, 'company', { board: { optionalDependencies: { 'mw:loop': pin } } });
+  const first = repo(t, 'mw', { loop: { dependencies: { 'company:board': source } } });
+  const second = repo(t, 'company', { board: { optionalDependencies: { 'mw:loop': source } } });
   const result = run(first, second);
   assert.equal(result.status, 1);
   assert.deepEqual(JSON.parse(result.stdout).findings, ['dependency cycle: company:board -> mw:loop -> company:board']);
 });
 
-test('rejects conflicting external revisions for the same target', t => {
+test('rejects two sources for the same external namespace', t => {
   const root = repo(t, 'mw', {
-    first: { dependencies: { 'other:board': pin } },
-    second: { dependencies: { 'other:board': pin.replace(/a+$/, 'b'.repeat(40)) } },
+    first: { dependencies: { 'other:board': source } },
+    second: { dependencies: { 'other:board': 'github:example/fork' } },
   });
   const result = run(root);
   assert.equal(result.status, 1);
-  assert.match(result.stdout, /conflicting pins for other:board/);
+  assert.match(result.stdout, /conflicting sources for other:board/);
+});
+
+test('rejects a revision written into a declaration', t => {
+  const root = repo(t, 'mw', { loop: { dependencies: { 'other:board': source + '#' + 'a'.repeat(40) } } });
+  const result = run(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /invalid dependency other:board/);
+});
+
+test('a plan names the commit each checkout stands at', t => {
+  const caller = repo(t, 'mw', { loop: { dependencies: { 'other:board': source } } });
+  const callee = repo(t, 'other', { board: null });
+  const heads = [callee, caller].map(root => {
+    git(root, 'init', '-q');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'fixture');
+    return git(root, 'rev-parse', 'HEAD');
+  });
+  const result = run(caller, callee, '--plan', 'mw:loop');
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).plan, [
+    { id: 'other:board', source, commit: heads[0] },
+    { id: 'mw:loop', source: 'workspace:*', commit: heads[1] },
+  ]);
 });
 
 test('fails if an absorbed module still has an independent manifest', t => {
@@ -79,7 +110,7 @@ test('fails if an absorbed module still has an independent manifest', t => {
 
 test('plans a diamond once in dependency order and skips an unavailable optional skill', t => {
   const root = repo(t, 'mw', {
-    loop: { dependencies: { 'mw:board': 'workspace:*', 'mw:todo': 'workspace:*' }, optionalDependencies: { 'other:review': pin } },
+    loop: { dependencies: { 'mw:board': 'workspace:*', 'mw:todo': 'workspace:*' }, optionalDependencies: { 'other:review': source } },
     board: { dependencies: { 'mw:reader': 'workspace:*' } },
     todo: { dependencies: { 'mw:reader': 'workspace:*' } },
     reader: null,
@@ -97,6 +128,6 @@ test('reports peer integration without installing or recursively activating it',
   const result = run(root, '--plan', 'mw:machine');
   assert.equal(result.status, 0, result.stderr);
   const { plan, peers } = JSON.parse(result.stdout);
-  assert.deepEqual(plan, [{ id: 'mw:machine', source: 'workspace:*' }]);
+  assert.deepEqual(plan, [{ id: 'mw:machine', source: 'workspace:*', commit: null }]);
   assert.deepEqual(peers, ['mw:loop']);
 });

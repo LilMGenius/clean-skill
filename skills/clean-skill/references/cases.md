@@ -10,6 +10,10 @@ Read when a rule in this skill is questioned or about to change: each case is th
 
 [Checks](../SKILL.md#checks). Measured 2026-12-12 on the harness repository at a947ac7: the Checks table said skill-creator's validator ran before each commit, while no hook or CI there ran it and the repository validator never read the description's length, so the machine kit's 1,253-character description passed CI and fails the validator's 1,024-character cap.
 
+## A pin nobody read
+
+[Checks](../SKILL.md#checks), [Skill dependencies](dependencies.md). Measured 2026-12-25: the manifest rule written on 2026-12-22 asked for a full commit in every external source, and of the four sources pinned in three manifests of two repositories, three were already behind, the one written that afternoon by three commits within the hour. Nothing had failed, since no installer, link step or check read a pin and every host ran the callee's current main. The checker itself ran in this repository's CI alone and had no row in the Checks table, so neither repository that held a manifest ran it, three days after the founder's brief for the rule had asked that CI enforce it (PROMPT-20261218-172319).
+
 ## Three sessions deferred the fold
 
 [Rules](../SKILL.md#rules), [Axis](cut.md#axis). Measured 2026-12-13 (PROMPT-20261213-024733): three context-free sessions given only this skill folded the web, machine and Markdown skills into axes and made 24 of the 32 moves the founder had directed on those axes. All three found overlapping code (four copies of one browser driver, two process-table readers, two fence-aware line scanners) and left merging it as a proposal, each citing the rule that then kept anything past the asked split, merge or rename a proposal; none rebuilt what it took in, each keeping one module per absorbed skill with its scripts moved byte for byte, and the web session kept a step that called the machine kit, closing a cycle the founder had cut. His own axes cut their modules by role, rebuilt the shared code into one library and deleted the copies.
