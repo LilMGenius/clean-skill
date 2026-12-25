@@ -74,7 +74,7 @@ export function checkCommits(revArgs) {
 
 // Runner session files the tree at head still tracks at its root. The commit check reads only what a pushed commit adds, so a
 // report landed before the hook, or past it on a clone whose hook copy was older, stayed at the root and every later runner
-// clone refused to start (moatwheel 8a6a9964 and show-me-the-env 1178f86, 2026-12-07); a push to such a tree fails until the
+// clone refused to start (two repositories, 2026-12-07); a push to such a tree fails until the
 // files are removed.
 export function trackedSessionFiles(head) {
   const r = git('-c', 'core.quotePath=false', 'ls-tree', '-r', '--name-only', head, '--', 'out', 'STATUS.md');

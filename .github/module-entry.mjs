@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Canonical copy: moatwheel skills/repo/repokit/assets/module-entry.mjs. repokit --apply vendors it into a module repository as
+// Canonical copy: mw:repokit assets/module-entry.mjs. repokit --apply vendors it into a module repository as
 // .github/module-entry.mjs, which .github/workflows/module-entry.yml runs on every push; fix it here, never in a vendored copy.
-// Whether a module needs an entry skill, and how one is written, is mw:clean-skill's judgment (references/cut.md, Entry
+// Whether a module needs an entry skill, and how one is written, is clean-skill:clean-skill's judgment (references/cut.md, Entry
 // skill; references/naming.md, The entry skill); this decides only what a script can of the outcome and never reads its sentences.
 // A repository with an entry skill opens its namespace at the skill named after the plugin, and this fails a plugin whose entry is
 // missing, unlisted, titled as a slug, without gates that resolve, or not installed by the README line. A repository that needs
@@ -71,7 +71,7 @@ function entryOf(root, plugin) {
 // A title reads the name aloud: no hyphen, a capital, and the name's letters in order, a spoken "to" standing for a 2.
 export function titleProblem(title, name) {
   const letters = (s) => s.toLowerCase().replace(/ to /g, '2').replace(/[^a-z0-9]/g, '');
-  if (/[-_]/.test(title) || !/[A-Z]/.test(title)) return 'display_name "' + title + '" repeats the slug; spell ' + name + ' the way a person reads it aloud, abbreviations in capitals (coggs-auto is "COGGS Auto")';
+  if (/[-_]/.test(title) || !/[A-Z]/.test(title)) return 'display_name "' + title + '" repeats the slug; spell ' + name + ' the way a person reads it aloud, abbreviations in capitals (api-kit is "API Kit")';
   if (letters(title) !== letters(name)) return 'display_name "' + title + '" does not spell the name ' + name + '; the entry skill\'s title is the module\'s name read aloud';
   return null;
 }
@@ -142,7 +142,7 @@ export function declaration(root) {
 function declared(root, data, found, fail) {
   if (data?.entry !== false) fail(DECLARATION, 'declaration', 'must hold "entry": false, the one thing it declares: that the module needs no entry skill');
   const reason = typeof data?.reason === 'string' && data.reason.trim() ? data.reason.trim() : null;
-  if (!reason) fail(DECLARATION, 'declaration', 'gives no "reason" the module needs no entry skill, as mw:clean-skill judges it (references/cut.md, Entry skill)');
+  if (!reason) fail(DECLARATION, 'declaration', 'gives no "reason" the module needs no entry skill, as clean-skill:clean-skill judges it (references/cut.md, Entry skill)');
   const refs = Array.isArray(data?.gates) ? data.gates.filter((ref) => typeof ref === 'string' && ref.trim()) : [];
   if (!refs.length) fail(DECLARATION, 'gates', 'names no "gates": list each section that holds the module\'s official gates as "<file>#<heading anchor>"');
   const gates = [];
@@ -156,7 +156,7 @@ function declared(root, data, found, fail) {
   }
   for (const plugin of found) {
     const entry = plugin.name ? entryOf(root, plugin) : null;
-    if (entry) fail(entry + '/SKILL.md', 'entry', 'is the ' + plugin.name + ' entry skill, while ' + DECLARATION + ' declares the module needs none; keep one of them, as mw:clean-skill judges (references/cut.md, Entry skill)');
+    if (entry) fail(entry + '/SKILL.md', 'entry', 'is the ' + plugin.name + ' entry skill, while ' + DECLARATION + ' declares the module needs none; keep one of them, as clean-skill:clean-skill judges (references/cut.md, Entry skill)');
   }
   return { reason, gates };
 }
@@ -172,7 +172,7 @@ export function check(root, { links = false, home = homedir() } = {}) {
     const where = plugin.manifests[0].file;
     if (!plugin.name) { fail(where, 'name', 'names no plugin, so no namespace or entry skill can follow from it'); continue; }
     const entry = entryOf(root, plugin);
-    if (!entry) { fail(where, 'entry', 'plugin ' + plugin.name + ' has no entry skill ' + join(plugin.dir, 'skills', plugin.name) + '/SKILL.md and ' + DECLARATION + ' declares none needed; write the entry or the declaration, as mw:clean-skill judges (references/cut.md, Entry skill)'); continue; }
+    if (!entry) { fail(where, 'entry', 'plugin ' + plugin.name + ' has no entry skill ' + join(plugin.dir, 'skills', plugin.name) + '/SKILL.md and ' + DECLARATION + ' declares none needed; write the entry or the declaration, as clean-skill:clean-skill judges (references/cut.md, Entry skill)'); continue; }
     for (const { file, data: manifest } of plugin.manifests) {
       const skills = manifest?.skills;
       const listed = Array.isArray(skills) ? skills.some((s) => typeof s === 'string' && join(plugin.dir, relPath(s)) === entry)

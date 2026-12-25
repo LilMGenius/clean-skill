@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Outside sources: every file a commit range adds or changes that came from outside this repository is listed in the
 // repository's own ledger, upstreams.json at its root, so each upstream can be followed to its next release from one list
-// (founder ruling 2026-12-04, after a scan found 898 outside sources across nine repositories, 496 with no licence written).
-// Adapted from the company's central upstream ledger check, keeping its source markers; this copy reads only its own
+// (set 2026-12-04, after a scan found 898 outside sources across nine repositories, 496 with no licence written).
+// Adapted from an earlier private ledger check, keeping its source markers; this copy reads only its own
 // repository, so a repository that may open calls nothing outside itself. repokit installs it beside commit-range.mjs, which
 // runs it over a range given by hand, and commits.yml runs it over every push and pull request.
 //
@@ -34,7 +34,7 @@ const KINDS = ['vendor', 'fork', 'distill', 'dependency', 'query', 'reference'];
 const TEXT_FIELDS = ['url', 'license', 'kind', 'version', 'follow', 'decision'];
 const VENDOR_FOLDER = /(?:^|\/)(?:vendor|third[_-]party)\//i;
 const LICENSE_NAME = /^(?:licen[cs]e|copying|notice)(?:[.-][^/]*)?$/i;
-// A stylesheet is code too: coggs' own apps/src/ui/notice.css read as a licence file until css joined the list (2026-12-13).
+// A stylesheet is code too: a product's own notice.css read as a licence file until css joined the list (2026-12-13).
 const CODE_FILE = /\.(?:[cm]?js|jsx|tsx?|py|sh|ps1|json|ya?ml|css)$/i;
 const HEADER_LINES = 20;
 const LICENSE_HEADER = /^[ \t]*(?:\/\/+|#+|\/\*+!?|\*+|<!--|--|;+)?[ \t]*(?:SPDX-License-Identifier:|Copyright[ \t]+(?:\(c\)|©|\d{4})|Licensed under\b|Permission is hereby granted|@license\b)/im;

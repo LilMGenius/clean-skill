@@ -3,9 +3,9 @@
 # Co-authored-by trailers crediting a human whose pull request was squashed or carried, never a tool.
 # re0-git's commit-economy owns the form. Adapted from an earlier private commit hook.
 # Measured 2026-10-18: three repositories enforced different subsets; 35/200 knowledge-base
-# subjects and 113/200 on feat/gtg exceeded 72 characters. One floor copy prevents drift.
+# subjects and 113/200 on a feature branch exceeded 72 characters. One floor copy prevents drift.
 # Measured 2026-10-27: a squash merge crediting a teammate's carried pull request turned
-# daedal-intro main red, because this hook rejected every trailer the form allows.
+# one repository's main red, because this hook rejected every trailer the form allows.
 msg=$1
 # A message file written on Windows can carry CR line ends. Git for Windows' sed and grep drop the CR, so a CRLF message
 # passed this hook there and failed the byte check on Linux CI (measured 2026-11-13), while Linux refused it earlier as a
@@ -73,12 +73,12 @@ if [ -n "$stray" ]; then
   exit 1
 fi
 # A subject is the problem one commit solved, so a subject already in recent history tells the log reader nothing new.
-# Measured 2026-11-30 in daedal-games: a capture script wrote its commit message once and reused the file, and five commits
+# Measured 2026-11-30 in one repository: a capture script wrote its commit message once and reused the file, and five commits
 # of different captures landed under one subject in 26 minutes, three more under another that afternoon. The subject is
 # compared with the last 50 commits it descends from, bot-authored commits left out on both sides, since a scheduled job
-# (a daily ledger) repeats its subject by design. 50: across daedal-games' 4,170 non-release commits every repeat under a
+# (a daily ledger) repeats its subject by design. 50: across that repository's 4,170 non-release commits every repeat under a
 # person's name but two sat within 25 commits of its twin, the nearest repeat that was not a mistake (a nightly record) sat
-# 173 apart, and the last 500 commits of daedal-games, moatwheel and paperthin hold no other hit.
+# 173 apart, and the last 500 commits of it and of two others hold no other hit.
 recent=50
 from=''
 if [ -n "${COMMIT_MSG_REV+set}" ]; then
@@ -108,8 +108,8 @@ if [ -n "$from" ]; then
     exit 1
   fi
 fi
-# docs makes no release, so a code change typed docs ships with no version. Measured 2026-11-28: daedal-games cut no
-# version across 19 docs commits, one of which changed tools/residue.mjs. The diff is the staged index at commit time,
+# docs makes no release, so a code change typed docs ships with no version. Measured 2026-11-28: one repository cut no
+# version across 19 docs commits, one of which changed a tool script. The diff is the staged index at commit time,
 # or the commit COMMIT_MSG_REV names when commit-range checks a pushed range (empty: a bare message, no diff); an amend
 # shows only its own change here, and the range check reads the whole commit. A file whose changed lines are all
 # comments or blank stays docs.
@@ -142,8 +142,8 @@ case "$subject" in
     ;;
 esac
 # A runner session writes STATUS.md and out/ beside the clone it works in, so a landing that re-signs its commit carried them
-# to the root of main, and every later session cloned another session's report and refused to start (coggs a0ede9f97 on
-# 2026-12-05; moatwheel 8a6a9964 and show-me-the-env 1178f86 on 2026-12-07, five runner units failing every pass). A commit
+# to the root of main, and every later session cloned another session's report and refused to start (three repositories
+# from 2026-12-05 to 2026-12-07, five runner units failing every pass). A commit
 # that adds either at the repository root fails, read from the staged index or from COMMIT_MSG_REV as the docs check is.
 if [ -n "${COMMIT_MSG_REV+set}" ]; then
   if [ -n "$COMMIT_MSG_REV" ]; then
@@ -163,8 +163,8 @@ if [ -n "$session" ]; then
 fi
 # A shell that parses a command string apart from how its writer quoted it turns a quoted > or | into a redirect, which writes
 # the command's output, often nothing, into a file named after the leftovers: on 2026-12-11 a runner's execSync string ran under
-# cmd.exe, its quote closed early, and the zero-byte '#]+ HEAD' it wrote rode a git add -A into daedal-games 1977dc9dfd (removed
-# in ca20889a09). Across 14 of the founder's repositories the only zero-byte files in HEAD were three .gitkeep files, and the only
+# cmd.exe, its quote closed early, and the zero-byte '#]+ HEAD' it wrote rode a git add -A into a commit. Across
+# 14 repositories of one owner the only zero-byte files in HEAD were three .gitkeep files, and the only
 # added path named like a leftover in each one's last 2,000 commits was that one. So a commit that adds a zero-byte file other
 # than a keep-file, or a file whose last segment starts with #, holds < > | " * ? or a backtick, or whose path ends in a space and
 # a ref (HEAD, main, master, origin/<name>), fails; square brackets alone pass ([slug].astro), and a file already tracked is never
