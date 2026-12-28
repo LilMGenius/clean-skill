@@ -10,6 +10,10 @@ A bare generic noun is no name: `board`, `ledger`, `sessions`, `asks` or `words`
 
 Name a module with the shortest word that says its role within the owning skill, such as `fetch` or `layout` ([case](cases.md#web-tool-modules-took-role-words)). Use distinct names for the scripts the owner exposes. Pass the owner's retired skill names to `scripts/axes.mjs <skills folder> --retired <names.json>` to check router rows and module paths.
 
+## File names
+
+A module's file starts lowercase (`layout.md`) and any other Markdown file under `references/` takes an uppercase name (`PRODUCTS.md`), so a listing alone tells a procedure an agent follows from a document it looks something up in. A module is a file beside `SKILL.md`, or one under `references/` that `SKILL.md` or another module links. A repository that keeps its modules beside `SKILL.md` has only references under `references/` and passes `--flat`. `scripts/names.mjs <skills folder> [--flat]` reads both and names each file that breaks the rule.
+
 ## Prefixes and suffixes
 
 A prefix marks a real family and nothing else: a skill joining a family takes its prefix with its noun written the way the field writes it (`re0-memo`, `re0-naming`), a language prefix marks a skill whose work is in that language (`ko-`, joined to the word of a kit as in `kobizkit`), and a name that only resembles a family's prefix takes the prefix or another word. The `-loop` suffix attaches only when the content is a procedure that runs and is spent; a bar, a codebook or a knowledge base never takes it and is named for its domain, so one word tells an agent where to go.

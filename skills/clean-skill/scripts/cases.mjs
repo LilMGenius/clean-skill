@@ -18,7 +18,7 @@ const LINK = /\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 const DEFINITION = /^\s{0,3}\[[^\]]+\]:\s*<?(\S+?)>?(?:\s|$)/;
 
 // Every Markdown file under the skill folder, as a path relative to it with forward slashes.
-function markdownFiles(folder, below = '') {
+export function markdownFiles(folder, below = '') {
   return readdirSync(join(folder, below), { withFileTypes: true }).flatMap((entry) => {
     const path = below ? below + '/' + entry.name : entry.name;
     if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : markdownFiles(folder, path);
@@ -27,7 +27,7 @@ function markdownFiles(folder, below = '') {
 }
 
 // The file's lines with fenced code emptied and inline code blanked, so a date inside code is never read as a case.
-function proseLines(text) {
+export function proseLines(text) {
   let fence = null;
   return text.split(/\r?\n/).map((line) => {
     const marker = line.match(/^\s{0,3}(\x60{3,}|~{3,})/)?.[1];
@@ -60,7 +60,7 @@ function anchors(lines) {
 }
 
 // Each link target a line holds, inline or as a reference definition.
-function targets(line) {
+export function targets(line) {
   const found = [...line.matchAll(LINK)].map((match) => match[1]);
   const definition = line.match(DEFINITION)?.[1];
   return definition ? [...found, definition] : found;
