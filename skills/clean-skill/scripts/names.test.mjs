@@ -61,6 +61,13 @@ test('a linked folder routes the files directly in it and nothing deeper', () =>
   assert.match(r.stdout, /, 1 red$/m);
 });
 
+test('the case file keeps the name cases.mjs reads, with modules beside SKILL.md too', () => {
+  const r = run(tree({ 'kit/SKILL.md': '# Kit\n', 'kit/references/cases.md': '# Cases\n', 'kit/references/cases-old.md': '# Old\n' }), '--flat');
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /^kit\/references\/cases-old\.md: /m);
+  assert.match(r.stdout, /, 1 red$/m);
+});
+
 test('a link inside code routes nothing', () => {
   const fence = '\x60\x60\x60';
   const r = run(tree({ 'kit/SKILL.md': '# Kit\n\n' + fence + '\n[draft](references/draft.md)\n' + fence + '\n', 'kit/references/draft.md': '# Draft\n' }));

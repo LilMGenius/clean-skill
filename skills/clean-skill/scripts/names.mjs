@@ -2,14 +2,15 @@
 // Check how the Markdown files of each skill are named: a module starts lowercase (layout.md, fetch.md) and every other file
 // under references/ is uppercase (PRODUCTS.md). A module is a file beside SKILL.md, or one under references/ that SKILL.md or
 // another module links, by its own path or by the folder that holds it; --flat is for a repository that keeps its modules beside
-// SKILL.md, where no file under references/ is one. Whether a file should be routed to is judgment; this reads names and links only.
+// SKILL.md, where no file under references/ is one. The case file keeps the one name cases.mjs reads. Whether a file should be
+// routed to is judgment; this reads names and links only.
 // Usage: node names.mjs <skills folder> [--flat]
 // Output: one line per finding as file: message, then "names: <n> skills, <m> files, <k> red".
 // Exit codes: 0 no finding; 1 a finding; 2 a usage error or a folder that holds no skill.
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { markdownFiles, proseLines, targets } from './cases.mjs';
+import { CASES, markdownFiles, proseLines, targets } from './cases.mjs';
 
 const USAGE = 'usage: node names.mjs <skills folder> [--flat]';
 const stem = (file) => posix.basename(file, '.md');
@@ -48,7 +49,7 @@ export function check(folder, { flat = false } = {}) {
     for (const file of files) {
       const at = (skill ? skill + '/' : '') + file + ': ';
       const isModule = !file.includes('/') && file !== 'SKILL.md';
-      if (!isModule && !file.startsWith('references/')) continue;
+      if (file === CASES || !isModule && !file.startsWith('references/')) continue;
       count += 1;
       if (isModule && !startsLowercase(file)) findings.push(at + 'a module beside SKILL.md starts lowercase');
       else if (!isModule && !isUppercase(file) && !(routed.has(file) && startsLowercase(file))) findings.push(at + 'a reference takes an uppercase name, such as ' + stem(file).toUpperCase() + '.md' + (flat ? '' : ', unless SKILL.md or a module links it as a module'));

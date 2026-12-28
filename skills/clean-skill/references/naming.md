@@ -12,7 +12,7 @@ Name a module with the shortest word that says its role within the owning skill,
 
 ## File names
 
-A module's file starts lowercase (`layout.md`) and any other Markdown file under `references/` takes an uppercase name (`PRODUCTS.md`), so a listing alone tells a procedure an agent follows from a document it looks something up in. A module is a file beside `SKILL.md`, or one under `references/` that `SKILL.md` or another module links. A repository that keeps its modules beside `SKILL.md` has only references under `references/` and passes `--flat`. `scripts/names.mjs <skills folder> [--flat]` reads both and names each file that breaks the rule.
+A module's file starts lowercase (`layout.md`) and any other Markdown file under `references/` takes an uppercase name (`PRODUCTS.md`), so a listing alone tells a procedure an agent follows from a document it looks something up in. A module is a file beside `SKILL.md`, or one under `references/` that `SKILL.md` or another module links. A repository that keeps its modules beside `SKILL.md` has only references under `references/` and passes `--flat`. The case file is `references/cases.md` everywhere, the name `scripts/cases.mjs` reads. `scripts/names.mjs <skills folder> [--flat]` reads both and names each file that breaks the rule.
 
 ## Prefixes and suffixes
 
