@@ -34,4 +34,4 @@ A collection of unrelated skills needs no entry skill when each skill already ro
 
 ## Renames
 
-A merge or wider scope can make the old name inaccurate. Choose an intention-revealing name, check the behavior contract and move the folder, active references and installed links together. Record the retired spelling with its successor at the source, including the old namespace when a skill moves repositories.
+A merge or wider scope can make the old name inaccurate. Choose an intention-revealing name, check the behavior contract and move the folder, active references and installed links together. Record the retired spelling and its namespace in the naming owner’s check contract. The commit records the rename. Prune the spelling after the checked trees and installed links are clear and public links, interfaces or persisted data have no way to bring it back. Follow `mw:renamechk` for the check.
