@@ -1,20 +1,16 @@
 #!/usr/bin/env node
 // Check the axis skills under a skills folder by what their files decide. An axis is a skill whose SKILL.md routes by a table
 // with a Module column whose rows link to two or more files under its references/. Each axis's router stays under 10,000 bytes.
-// With --retired, no module of an axis (a name in the Module column, a file or folder directly under its references/ or
-// scripts/) carries a name from a JSON list supplied by its owner. No other skill reaches an axis's
-// script by a path that skips the axis's own link, skills/<axis>/scripts/ under a host's skills folder: neither through the
-// folders a repository files the axis under or a relative path out of the caller, nor through a link named for one of the
-// axis's modules. A test (*.test.*, or a file under test/, tests/ or fixtures/) runs in its own checkout and is not read for calls.
+// Each axis router stays under 10,000 bytes. Call its scripts through its skill link.
 // Which modules an axis needs and what they are called stays judgment; this reads tables, sizes, names and written paths only.
-// Usage: node axes.mjs <skills folder> [--retired <names.json>]
+// Usage: node axes.mjs <skills folder>
 // Output: one line per finding as path:line: message, then "axes: <n> axes, <k> red".
 // Exit codes: 0 no finding; 1 a finding; 2 a usage error, no such folder, or an invalid name list.
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const USAGE = 'usage: node axes.mjs <skills folder> [--retired <names.json>]';
+const USAGE = 'usage: node axes.mjs <skills folder>';
 export const ROUTER_CAP = 10000;
 const TEST = /(?:^|\/)(?:tests?|fixtures)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/;
 const LINK = /\[([^\]]*)\]\(\s*<?(references\/[^)\s>#]+)/g;
@@ -68,7 +64,7 @@ export function moduleTable(text) {
 }
 
 // Findings carry a path relative to root and a line when there is one.
-export function check(root, retired = null) {
+export function check(root) {
   const skills = skillFolders(root).sort();
   const findings = [];
   const axes = [];
@@ -80,17 +76,6 @@ export function check(root, retired = null) {
     axes.push({ skill, name, modules: table.modules });
     const bytes = statSync(join(root, skill, 'SKILL.md')).size;
     if (bytes >= ROUTER_CAP) findings.push({ file: skill + '/SKILL.md', line: 1, message: 'the router of axis ' + name + ' is ' + bytes.toLocaleString('en-US') + " bytes; an axis's router stays under 10,000, its detail in the module that owns it" });
-    if (!retired) continue;
-    const carries = (module, at) => {
-      const stem = module.split('.')[0];
-      const old = retired.has(module) ? module : retired.has(stem) ? stem : null;
-      if (old) findings.push({ ...at, message: 'module ' + module.replace(/\..*$/, '') + ' of axis ' + name + ' carries the retired name ' + old + '; name the module by its role word' });
-    };
-    for (const m of table.modules) carries(m.name, { file: skill + '/SKILL.md', line: m.line });
-    for (const dir of ['references', 'scripts']) {
-      if (!existsSync(join(root, skill, dir))) continue;
-      for (const entry of readdirSync(join(root, skill, dir)).sort()) carries(entry, { file: skill + '/' + dir + '/' + entry, line: null });
-    }
   }
   const skillNames = new Set(skills.map((s) => s.split('/').at(-1)));
   for (const caller of skills) {
@@ -121,35 +106,18 @@ export function check(root, retired = null) {
 }
 
 export function main(argv) {
-  const at = argv.indexOf('--retired');
-  const namesFile = at < 0 ? null : argv[at + 1];
-  const rest = at < 0 ? argv : argv.filter((_, i) => i !== at && i !== at + 1);
-  if (rest.length !== 1 || rest[0].startsWith('-') || (at >= 0 && (!namesFile || namesFile.startsWith('-')))) {
+  if (argv.length !== 1 || argv[0].startsWith('-')) {
     console.error(USAGE);
     return 2;
   }
-  const root = rest[0];
+  const root = argv[0];
   if (!existsSync(root) || !statSync(root).isDirectory()) {
     console.error('axes: no such folder: ' + root + '\n' + USAGE);
     return 2;
   }
-  let retired = null;
-  if (namesFile) {
-    try {
-      const names = JSON.parse(readFileSync(namesFile, 'utf8'));
-      if (!Array.isArray(names) || !names.every(name => typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name))) {
-        throw new Error('expected a JSON array of lowercase skill names');
-      }
-      retired = new Set(names);
-    } catch (error) {
-      console.error('axes: ' + namesFile + ': ' + error.message);
-      return 2;
-    }
-  }
-  const { axes, findings } = check(root, retired);
+  const { axes, findings } = check(root);
   const shown = (file) => (root.replace(/[\\/]+$/, '') + '/' + file).split('\\').join('/');
   for (const f of findings) console.log(shown(f.file) + (f.line ? ':' + f.line : '') + ': ' + f.message);
-  if (!retired) console.log('axes: retired names not read: no --retired list');
   console.log('axes: ' + axes + ' axes, ' + findings.length + ' red');
   return findings.length ? 1 : 0;
 }

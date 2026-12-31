@@ -8,7 +8,7 @@ Lowercase letters, digits and hyphens, under 64 characters, with the folder name
 
 A bare generic noun is no name: `board`, `ledger`, `sessions`, `asks` or `words` says what kind of thing the skill touches and nothing of the job it does, so a reader cannot tell it from the next tool that touches the same kind of thing, and a newcomer reading a namespace cannot guess what to call. The name states the job (`ask-remind`, `noise-scrub`), or borrows a picture the reader already knows whose mechanism matches the job (`status`, the one screen a commander reads before acting, as a StarCraft Terran command center is), and an acronym the reader must decode is replaced by such a word. The same holds for a module inside a skill whose parts a reader calls by name, since an intuitive name is what lets a teammate onboard and call a part without asking ([case](cases.md#modules-named-for-what-they-touch)).
 
-Name a module with the shortest word that says its role within the owning skill, such as `fetch` or `layout` ([case](cases.md#web-tool-modules-took-role-words)). Use distinct names for the scripts the owner exposes. Pass the owner's retired skill names to `scripts/axes.mjs <skills folder> --retired <names.json>` to check router rows and module paths.
+Name a module with the shortest word that says its role within the owning skill, such as `fetch` or `layout` ([case](cases.md#web-tool-modules-took-role-words)). Use distinct names for the scripts the owner exposes.
 
 ## File names
 
