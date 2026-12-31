@@ -108,6 +108,54 @@ test('fails if an absorbed module still has an independent manifest', t => {
   assert.match(result.stdout, /skill.json belongs beside a registered SKILL.md/);
 });
 
+// Two skills used in one request often enough to be more than chance, with the answer somebody read both to give.
+const pairs = (t, ...rows) => {
+  const root = mkdtempSync(join(tmpdir(), 'skill-pairs-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const file = join(root, 'pairs.json');
+  writeFileSync(file, JSON.stringify({ schemaVersion: 1, pairs: rows }));
+  return file;
+};
+const callsBoard = { skills: ['mw:board', 'mw:loop'], together: 12, calls: 'mw:loop -> mw:board', step: 'step 2 reads the rows the board drew' };
+
+test('fails a pair nobody has decided and names both skills', t => {
+  const root = repo(t, 'mw', { board: null, loop: null });
+  const result = run(root, '--pairs', pairs(t, { skills: ['mw:board', 'mw:loop'], together: 12 }));
+  assert.equal(result.status, 1);
+  assert.match(JSON.parse(result.stdout).findings.join(), /mw:board \+ mw:loop: undecided/);
+});
+
+test('fails a decided call its caller never declared, and passes once it does', t => {
+  const bare = repo(t, 'mw', { board: null, loop: null });
+  const result = run(bare, '--pairs', pairs(t, callsBoard));
+  assert.equal(result.status, 1);
+  assert.match(JSON.parse(result.stdout).findings.join(), /mw:loop calls mw:board and its skill.json does not declare it/);
+  const declared = repo(t, 'mw', { board: null, loop: { optionalDependencies: { 'mw:board': 'workspace:*' } } });
+  assert.equal(run(declared, '--pairs', pairs(t, callsBoard)).status, 0);
+});
+
+test('leaves a call to the repository that holds its caller, and takes a pair kept apart with its reason', t => {
+  const root = repo(t, 'mw', { board: null });
+  const file = pairs(t, callsBoard, { skills: ['mw:board', 'plain'], together: 30, apart: 'the board draws and plain writes, and neither reads the other' });
+  assert.equal(run(root, '--pairs', file).status, 0);
+});
+
+test('fails an answer that contradicts itself, the declarations or the pair it answers', t => {
+  const root = repo(t, 'mw', { board: null, loop: { dependencies: { 'mw:board': 'workspace:*' } }, todo: null });
+  const file = pairs(t,
+    { skills: ['mw:board', 'mw:loop'], together: 12, apart: 'neither needs the other' },
+    { skills: ['mw:board', 'mw:todo'], together: 12, calls: 'mw:todo -> mw:loop', step: 'step 1' },
+    { skills: ['mw:loop', 'mw:todo'], together: 12, calls: 'mw:loop -> mw:todo', step: ' ' },
+    { skills: ['mw:todo', 'mw:loop'], together: 12, apart: 'the same two again' });
+  const { findings } = JSON.parse(run(root, '--pairs', file).stdout);
+  assert.equal(findings.length, 5, findings.join('\n'));
+  assert.match(findings[0], /kept apart, and mw:loop declares mw:board/);
+  assert.match(findings[1], /names another skill/);
+  assert.match(findings[2], /names no step/);
+  assert.match(findings[3], /does not declare it/);
+  assert.match(findings[4], /listed twice/);
+});
+
 test('plans a diamond once in dependency order and skips an unavailable optional skill', t => {
   const root = repo(t, 'mw', {
     loop: { dependencies: { 'mw:board': 'workspace:*', 'mw:todo': 'workspace:*' }, optionalDependencies: { 'other:review': source } },

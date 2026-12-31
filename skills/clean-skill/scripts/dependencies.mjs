@@ -155,17 +155,62 @@ export function checkSkillDependencies(repositories, entry) {
   return result;
 }
 
+// A record of the skills people use together, each pair with the answer somebody read both skills to give: `calls`, "<caller> ->
+// <callee>", with the `step` that takes the result, or `apart`, why neither takes the other's. The counts are the recorder's; here
+// a pair with no answer fails, and so does an answer the declarations contradict. A caller outside the checkouts is left to its own.
+export function checkSkillPairs(record, skills) {
+  if (!object(record) || record.schemaVersion !== 1 || !Array.isArray(record.pairs)) throw Error('the pair record needs schemaVersion 1 and a pairs list');
+  const said = value => typeof value === 'string' && value.trim() !== '';
+  const declared = new Map(skills.map(({ id, edges }) => [id, new Set(edges.map(edge => edge.target))]));
+  const findings = [];
+  const seen = new Set();
+  for (const pair of record.pairs) {
+    const names = pair?.skills;
+    if (!Array.isArray(names) || names.length !== 2 || !names.every(said) || names[0] === names[1]) {
+      findings.push('a pair needs the names of two skills: ' + JSON.stringify(names));
+      continue;
+    }
+    const label = names.join(' + ');
+    const key = [...names].sort().join(' + ');
+    if (seen.has(key)) findings.push(label + ': listed twice');
+    seen.add(key);
+    if (!said(pair.calls) && !said(pair.apart)) {
+      findings.push(label + ': undecided; read both and record the call with the step that takes its result, or why they stay apart');
+    } else if (said(pair.calls) && said(pair.apart)) {
+      findings.push(label + ': recorded both as a call and as apart');
+    } else if (said(pair.apart)) {
+      for (const [caller, callee] of [names, [...names].reverse()]) {
+        if (declared.get(caller)?.has(callee)) findings.push(label + ': kept apart, and ' + caller + ' declares ' + callee);
+      }
+    } else {
+      const [caller, callee, ...rest] = pair.calls.split(' -> ');
+      if (rest.length || !names.includes(caller) || !names.includes(callee) || caller === callee) {
+        findings.push(label + ': the call "' + pair.calls + '" names another skill than the pair');
+        continue;
+      }
+      if (!said(pair.step)) findings.push(label + ': the call names no step that takes the result');
+      if (declared.has(caller) && !declared.get(caller).has(callee)) {
+        findings.push(label + ': ' + caller + ' calls ' + callee + ' and its skill.json does not declare it');
+      }
+    }
+  }
+  return findings;
+}
+
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const jsonOutput = args.includes('--json');
   try {
     const repositories = args.filter(arg => arg !== '--json');
+    const pairsIndex = repositories.indexOf('--pairs');
+    const pairs = pairsIndex !== -1 ? repositories.splice(pairsIndex, 2)[1] : undefined;
     const planIndex = repositories.indexOf('--plan');
     const entry = planIndex !== -1 ? repositories.splice(planIndex, 2)[1] : undefined;
-    if ((planIndex !== -1 && !idPattern.test(entry ?? '')) || repositories.some(arg => arg.startsWith('-'))) {
-      throw Error('usage: node dependencies.mjs [repo ...] [--json] [--plan namespace:skill]');
+    if ((planIndex !== -1 && !idPattern.test(entry ?? '')) || (pairsIndex !== -1 && !pairs) || repositories.some(arg => arg.startsWith('-'))) {
+      throw Error('usage: node dependencies.mjs [repo ...] [--json] [--plan namespace:skill] [--pairs <file>]');
     }
     const result = checkSkillDependencies((repositories.length ? repositories : ['.']).map(repo => resolve(repo)), entry);
+    if (pairs) result.findings.push(...checkSkillPairs(json(resolve(pairs)), result.skills));
     if (jsonOutput || entry !== undefined) console.log(JSON.stringify(result, null, 2));
     else if (result.findings.length) console.error(result.findings.join('\n'));
     else console.log('Skill dependencies: ' + result.skills.length + ' skills, ' +
