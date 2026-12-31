@@ -20,7 +20,7 @@ A skill loads for the requests it serves, keeps each fact in one place and point
 
 | You are about to | Read |
 | --- | --- |
-| decide whether a need is a skill or a module needs an entry skill, create one, split a skill that does several jobs, merge two, form an axis or absorb a skill into one, draw the seam between two axes or decide which skill owns an output's checks, have one call another, or retire one | [cut](references/cut.md) |
+| decide whether a need is a skill or a module needs an entry skill, create one, split a skill that does several jobs, merge two, form an axis or absorb a skill into one, give a module of an axis its own name to be called by, draw the seam between two axes or decide which skill owns an output's checks, have one call another, or retire one | [cut](references/cut.md) |
 | name a skill or a module, name one in a document, write a module's entry skill, or rename or absorb one | [naming](references/naming.md) |
 | write or review a skill's files: SKILL.md and its modules (the router table, its size, its Verify line), a philosophy skill's cases, scripts and prose, frontmatter and agents/openai.yaml, language, upkeep | [layout](references/layout.md) |
 | declare direct skill dependencies or check the dependency graph after an absorption | [dependencies](references/dependencies.md) |

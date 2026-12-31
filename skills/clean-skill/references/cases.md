@@ -42,6 +42,14 @@ Read when a rule in this skill is questioned or about to change: each case is th
 
 [Axis](cut.md#axis), [the router](layout.md#router-and-modules). On 2026-12-12 (PROMPT-20261212-091327) the founder named five axis skills as the best practice among his own: in the company's repository the product-screen, film-and-motion and search-and-preview axes, and in the harness the machine kit and the web kit, each having absorbed small skills as modules renamed to role words. Read side by side (the distillation of unit P0-01), each axis held a different best part: one alone kept a dependency list with a test that fails a dependency written only in prose, one a router budget and a record against the skills it replaced and a bare agent, one the command to run in each router row. Their routers measured 7,174 to 19,643 bytes, and the smallest routed eleven modules with its layer table and cross-module rules.
 
+## A tree drawn from the axes that stood
+
+[Two kinds](cut.md#two-kinds), [Axis](cut.md#axis). On 2026-12-31 (PROMPT-20261231-195702, PROMPT-20261231-195726) a draft that cut a tree of 68 skills to a few axes kept the present axis names and pushed the small skills into them. The founder listed seven of its folds as forced and named the cause himself: the present axes had been kept and the rest fitted to them, and more axes were no objection. A device skill had gone under the screen axis although seven skills name it, among them the film, search and sound ones (PROMPT-20261231-1954). The method for designing any brand's experience had been merged with the company's own brand values (PROMPT-20261231-1958). The search for investors and programs had gone under the marketing axis, although one answers to investors and partners and the other to players (PROMPT-20261231-1959).
+
+## Ten entries hardly anyone opened
+
+[Direct entry](cut.md#direct-entry). Read on 2026-12-31: ten skills in the company's repository each held the same few lines, a name and one command that prints an outside author's current text. A count over about 24 days of sessions found their names called five times in all, every one of them for the same skill. The same day the founder named three skills that need both a name he calls and a body the conductor axis uses in its own runs, and asked that the body and its upkeep stay with the axis while the name stays as an entrance (PROMPT-20261231-1954, PROMPT-20261231-195607).
+
 ## An axis measured against bare hands
 
 [Axis](cut.md#axis). Measured 2026-12-12 (PROMPT-20261212-030556, PROMPT-20261212-131235): the web kit's record compares the four skills it replaced, the kit, an outside browser agent and a bare agent with no skill, all on one model, and a lesson from that bench (a plain download runs before the router is read) went into its router. On 2026-12-13 the two context-free sessions whose axes replaced skills wrote the before-and-after evals as a step after landing, ran none, and named no bare arm.
