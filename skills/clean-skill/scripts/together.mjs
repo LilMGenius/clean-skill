@@ -21,7 +21,7 @@ export const SWEEP = 8;
 const SHOWN = 6;
 
 // The folder of every skill under root; a skill's own subfolders hold no skill.
-function skillFolders(root) {
+export function skillFolders(root) {
   if (existsSync(join(root, 'SKILL.md'))) return [root];
   return readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== 'node_modules' && !entry.name.startsWith('.'))
     .flatMap((entry) => skillFolders(join(root, entry.name)));
