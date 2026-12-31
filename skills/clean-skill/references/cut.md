@@ -8,7 +8,7 @@ A skill does one job: it carries one flow from the request that starts it to the
 
 ## Two kinds
 
-A skill is a knowledge domain or a procedure. A knowledge domain owns what is true (a company's strategy, an engine's spec, a brand) and an agent comes to it for a fact; it splits by subject into modules behind one router. A procedure owns one run of a job and an agent comes to it to run that job; it splits into separate skills where its jobs part. Its name says which kind it is ([naming](naming.md#prefixes-and-suffixes)). A philosophy skill, the rules of a way of working that hold in any repository (this skill is one), is a knowledge domain whose rules are written by mechanism and role with their cases kept apart ([layout](layout.md#cases)).
+A skill is a knowledge domain or a procedure. A knowledge domain owns what is true (a company's strategy, an engine's spec, a brand) and an agent comes to it for a fact; it splits by subject into modules behind one router. A procedure owns one run of a job and an agent comes to it to run that job; it splits into separate skills where its jobs part. Its name says which kind it is. A philosophy skill, the rules of a way of working that hold in any repository (this skill is one), is a knowledge domain whose rules are written by mechanism and role with their cases kept apart ([layout](layout.md#cases)).
 
 A method any owner could run and the values one owner puts into it are two skills, however close their field: the method is carried to the next owner as it stands, while the values change with the owner who holds them ([case](cases.md#a-tree-drawn-from-the-axes-that-stood)).
 
@@ -22,7 +22,7 @@ Skills merge by the requests that call them, never by the code they share. Code 
 
 ## Axis
 
-An axis skill is the router for one class of requests (product screens, films, a machine's upkeep, web work): each of its modules is a short role word ([naming](naming.md#a-skills-name)) with its own scripts and judgment, and its router sends each request to one module ([layout](layout.md#router-and-modules)). Form one when several small skills split one class of requests between them, so a requester must know which to call and each repeats the others' setup ([case](cases.md#five-axes-distilled)); a class one skill already routes takes the next member as a module, as [merge](#merge) sets.
+An axis skill is the router for one class of requests (product screens, films, a machine's upkeep, web work): each of its modules is a short role word with its own scripts and judgment, and its router sends each request to one module ([layout](layout.md#router-and-modules)). Form one when several small skills split one class of requests between them, so a requester must know which to call and each repeats the others' setup ([case](cases.md#five-axes-distilled)); a class one skill already routes takes the next member as a module, as [merge](#merge) sets.
 
 Draw the classes from the requests people bring and from what changes together, and name each axis last. Requests that answer to different people, end in different results or pass different judges are different classes, even inside one field. A class no present skill fits opens a new axis, since a tree that starts from the axes already standing only asks which of them each small skill resembles ([case](cases.md#a-tree-drawn-from-the-axes-that-stood)).
 

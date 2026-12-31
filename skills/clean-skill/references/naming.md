@@ -1,22 +1,16 @@
 # Names
 
-Read when naming a skill or a module, naming one in a document, writing a module's entry skill, renaming a skill, or retiring the name of a skill an axis absorbed.
+Read when writing a chosen name into a skill's or module's folder, files and metadata, naming a skill in a document, writing a module's entry skill, renaming a skill, or retiring the name of a skill an axis absorbed.
 
 ## A skill's name
 
-Lowercase letters, digits and hyphens, under 64 characters, with the folder named after the skill (skill-creator, Naming). The name is the shortest form its users already say and search for, naming the job by its input or result rather than by an abstraction (a skill that transcribes videos is `video-transcript`, never `source-transcript`): a plain word or a tight compression of the field's term that its reader decodes at sight. An owner with a style of their own (the endings they clip, what their prefixes mean) keeps it with the skill that chooses their names, and this file holds only what holds for any owner ([case](cases.md#one-owners-taste-in-the-general-rule)). A name never carries a model's brand, since the mechanism outlives any one model, and carries a person's name only where the method is already known by it (distilled from paperthin's guide, Layout).
+Lowercase letters, digits and hyphens, under 64 characters, with the folder named after the skill (skill-creator, Naming). Each script the skill exposes has a name of its own.
 
-A bare generic noun is no name: `board`, `ledger`, `sessions`, `asks` or `words` says what kind of thing the skill touches and nothing of the job it does, so a reader cannot tell it from the next tool that touches the same kind of thing, and a newcomer reading a namespace cannot guess what to call. The name states the job (`ask-remind`, `noise-scrub`), or borrows a picture the reader already knows whose mechanism matches the job (`status`, the one screen a commander reads before acting, as a StarCraft Terran command center is), and an acronym the reader must decode is replaced by such a word. The same holds for a module inside a skill whose parts a reader calls by name, since an intuitive name is what lets a teammate onboard and call a part without asking ([case](cases.md#modules-named-for-what-they-touch)).
-
-Name a module with the shortest word that says its role within the owning skill, such as `fetch` or `layout` ([case](cases.md#web-tool-modules-took-role-words)). Use distinct names for the scripts the owner exposes.
+Which word to use is not decided here. The skill or guide its owner chooses names by is the one home of that choice, for modules as well as skills: which term, which endings and prefixes, what a reader decodes at sight ([case](cases.md#one-owners-taste-in-the-general-rule)). An owner who keeps no such guide takes the field's own term in the shortest form that still shows the job.
 
 ## File names
 
 A module's file starts lowercase (`layout.md`) and any other Markdown file under `references/` takes an uppercase name (`PRODUCTS.md`), so a listing alone tells a procedure an agent follows from a document it looks something up in. A module is a file beside `SKILL.md`, or one under `references/` that `SKILL.md` or another module links. A repository that keeps its modules beside `SKILL.md` has only references under `references/` and passes `--flat`. The case file is `references/cases.md` everywhere, the name `scripts/cases.mjs` reads. `scripts/names.mjs <skills folder> [--flat]` reads both and names each file that breaks the rule.
-
-## Prefixes and suffixes
-
-A prefix marks a real family and nothing else: a skill joining a family takes its prefix with its noun written the way the field writes it, a language prefix marks a skill whose work is in that language, and a name that only resembles a family's prefix takes the prefix or another word. The `-loop` suffix attaches only when the content is a procedure that runs and is spent; a bar, a codebook or a knowledge base never takes it and is named for its domain, so one word tells an agent where to go.
 
 ## Display name
 

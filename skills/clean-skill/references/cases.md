@@ -98,14 +98,6 @@ Read when a rule in this skill is questioned or about to change: each case is th
 
 [Skilling a session](cut.md#skilling-a-session). Measured 2026-11-03: asked to skill a session's repeatable work, a run skilled only the hosting comparison it had just finished and left out the pricing simulation the session was built around.
 
-## Modules named for what they touch
-
-[A skill's name](naming.md#a-skills-name). Founder ruling 2026-12-11: five work skills that had folded into the harness's head skill as the modules board, ledger, sessions, asks and words were restored as skills under their job names (todo-split, session-defrag, ask-remind, prompt-remind), and the board's old three-letter acronym became status.
-
-## Web tool modules took role words
-
-[A skill's name](naming.md#a-skills-name). Founder ruling 2026-12-11 (PROMPT-20261211-213948), when the web tool skills were gathered into one skill's modules: each module took one short word for its role (fetch, chrome, forms, blocked), with no -ops or -chk suffix.
-
 ## A pipeline left as scratch scripts
 
 [Scripts and prose](layout.md#scripts-and-prose). Measured 2026-10-25: a lecture transcript came out of twenty scratch scripts in a temporary run root with its word corrections only in the conversation, and the founder asked for the pipeline as a skill with scripts.
