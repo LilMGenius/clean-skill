@@ -9,13 +9,21 @@ permissions:
 
 jobs:
   check:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ vars.RUNNER_MODE == 'self-hosted' && fromJSON(matrix.os == 'windows-latest' && '["self-hosted","Windows"]' || '["self-hosted","Linux"]') || matrix.os }}
+    runs-on: ${{ vars.RUNNER_MODE == 'self-hosted' && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 26
       - run: npm test
+  windows:
+    # os: Windows, since people run overlap.mjs on folders whose paths hold backslashes, and only this test fails there when it stops turning them into slashes.
+    runs-on: ${{ vars.RUNNER_MODE == 'self-hosted' && fromJSON('["self-hosted","Windows"]') || 'windows-latest' }}
+    # 5 minutes: the whole suite took at most 0.4 on Windows in the five runs up to 2026-12-22.
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node --test skills/clean-skill/scripts/overlap.test.mjs
