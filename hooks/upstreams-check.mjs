@@ -15,11 +15,11 @@
 // of its url, and every outside-source file sits under a row's where or carries a marker that names a row. A range that
 // changes the ledger also reads the files under the where of each row it changed, so dropping a row fails for what it held.
 //
-// upstreams.json is {"sources": [row, ...]}, one row per upstream, holding what vendor-pick records for it:
+// upstreams.json is {"sources": [row, ...]}, one row per upstream, holding what vendor-sel records for it:
 //   id        the lowercase name a marker cites, unique in the ledger
 //   url       the upstream's https URL; a GitHub repository URL also lets a marker cite it by owner/name
 //   license   the licence of what was taken, as an SPDX identifier where one exists
-//   kind      how it was taken: vendor, fork, distill, dependency, query or reference (vendor-pick's ways, with fork and dependency)
+//   kind      how it was taken: vendor, fork, distill, dependency, query or reference (vendor-sel's ways, with fork and dependency)
 //   where     the repository paths that hold it, a folder ending in /; [] when only markers cite it
 //   version   the version, commit or read date taken
 //   follow    how a new release or source change is checked before it is taken
@@ -86,7 +86,7 @@ export function readLedger(rev, tracked) {
     else if (seen.has(row.id)) problems.push('the id ' + row.id + ' appears twice');
     else seen.add(row.id);
     const missing = TEXT_FIELDS.filter((field) => typeof row?.[field] !== 'string' || !row[field].trim());
-    if (missing.length) problems.push('row ' + name + ' has no ' + missing.join(', ') + ', which vendor-pick records for every upstream');
+    if (missing.length) problems.push('row ' + name + ' has no ' + missing.join(', ') + ', which vendor-sel records for every upstream');
     if (typeof row?.url === 'string' && row.url && !/^https:\/\/\S+$/.test(row.url)) problems.push('row ' + name + ' has a url that is not an https URL: ' + row.url);
     if (typeof row?.kind === 'string' && row.kind && !KINDS.includes(row.kind)) problems.push('row ' + name + ' has kind ' + row.kind + '; use one of ' + KINDS.join(', '));
     const where = Array.isArray(row?.where) && row.where.every((entry) => typeof entry === 'string' && entry) ? row.where : null;
